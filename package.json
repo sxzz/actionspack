@@ -1,7 +1,7 @@
 {
   "name": "actionspack",
   "type": "module",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Lockfile-first GitHub Actions workflow packer",
   "author": "Kevin Deng <sxzz@sxzz.moe>",
   "license": "MIT",
