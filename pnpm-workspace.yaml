@@ -1,5 +1,6 @@
-overrides:
-  fflate: 0.8.2
-
+minimumReleaseAge: 0
+minimumReleaseAgeExcludePrune: true
 trustPolicy: no-downgrade
 trustPolicyIgnoreAfter: 604800 # 7 days
+trustPolicyExcludePrune: true
+shellEmulator: true

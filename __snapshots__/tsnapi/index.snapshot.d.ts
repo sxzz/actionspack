@@ -86,3 +86,15 @@ export declare function update(_?: UpdateOptions): Promise<void>;
 export declare function verify(_?: ActionspackOptions): Promise<CommandResult>;
 export declare function why(_: string, _?: ActionspackOptions): Promise<string>;
 // #endregion
+
+// #region Referenced (internal)
+interface ResolvedDependency extends LockDependency {
+  remote: RemoteRef;
+}
+interface ScanOptions extends ActionspackOptions {
+  refreshPackages?: Set<string>;
+}
+interface WritableStream {
+  write: (_: string) => void;
+}
+// #endregion

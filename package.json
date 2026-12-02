@@ -2,7 +2,6 @@
   "name": "actionspack",
   "type": "module",
   "version": "0.1.5",
-  "packageManager": "pnpm@11.1.3",
   "description": "Lockfile-first GitHub Actions workflow packer",
   "author": "Kevin Deng <sxzz@sxzz.moe>",
   "license": "MIT",
@@ -30,7 +29,14 @@
     "access": "public"
   },
   "engines": {
-    "node": ">=22.18.0"
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.25.1",
+      "onFail": "download"
+    }
   },
   "scripts": {
     "lint": "eslint --cache .",
@@ -38,30 +44,30 @@
     "build": "tsdown",
     "dev": "tsdown --watch",
     "test": "vitest",
-    "typecheck": "tsgo --noEmit",
+    "typecheck": "tsc --noEmit",
     "format": "prettier --cache --write .",
     "release": "bumpp",
     "prepublishOnly": "pnpm run build"
   },
   "dependencies": {
-    "@actions/expressions": "^0.3.57",
-    "@actions/workflow-parser": "^0.3.57",
-    "cac": "^7.0.0",
-    "yaml": "^2.9.0"
+    "@actions/expressions": "^0.3.62",
+    "@actions/workflow-parser": "^0.3.62",
+    "cac": "^7.1.1",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "@sxzz/eslint-config": "^8.1.0",
-    "@sxzz/prettier-config": "^2.3.1",
-    "@types/node": "^25.9.1",
-    "@typescript/native-preview": "7.0.0-dev.20260519.1",
-    "bumpp": "^11.1.0",
-    "eslint": "^10.4.0",
-    "prettier": "^3.8.3",
-    "tsdown": "^0.22.0",
-    "tsdown-preset-sxzz": "^0.6.0",
-    "tsnapi": "^0.3.3",
+    "@sxzz/eslint-config": "^8.9.2",
+    "@sxzz/prettier-config": "^2.4.0",
+    "@types/node": "^26.6.11",
+    "bumpp": "^12.3.0",
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.1",
+    "tsdown": "^0.23.8",
+    "tsdown-preset-sxzz": "^0.7.1",
+    "tsnapi": "^1.6.1",
     "typescript": "^6.0.3",
-    "vitest": "^5.0.0-beta.3"
+    "typescript-next": "npm:typescript@^7.0.2",
+    "vitest": "^5.1.2"
   },
   "prettier": "@sxzz/prettier-config"
 }
