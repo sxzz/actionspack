@@ -19,6 +19,8 @@ import {
 import { truthy } from '@actions/expressions/result'
 import type { ExpressionData } from '@actions/expressions/data/index'
 
+const LEADING_DIGITS_RE = /^\d+/u
+
 export const EXPRESSION_CONTEXTS: string[] = [
   'env',
   'github',
@@ -504,7 +506,7 @@ function simplifyFormatString(
     if (end === -1) {
       return
     }
-    const rawIndex = /^\d+/u.exec(format.slice(index + 1, end))?.[0]
+    const rawIndex = LEADING_DIGITS_RE.exec(format.slice(index + 1, end))?.[0]
     if (!rawIndex) {
       return
     }

@@ -26,6 +26,9 @@ import type {
   WritableStream,
 } from './types.ts'
 
+const TRAILING_SLASH_RE = /\/$/u
+const PACKAGE_KEY_RE = /^github:([^/]+)\/([^/]+)(?:\/(.+))?$/u
+
 interface ResolvedDependency extends LockDependency {
   remote: RemoteRef
 }
@@ -324,7 +327,8 @@ export async function readActionMetadata(
   remote: Pick<RemoteRef, 'owner' | 'repo' | 'path'>,
   resolved: string,
 ): Promise<{ path: string; content: string }> {
-  const base = remote.path === '.' ? '' : `${remote.path.replace(/\/$/u, '')}/`
+  const base =
+    remote.path === '.' ? '' : `${remote.path.replace(TRAILING_SLASH_RE, '')}/`
   for (const name of ['action.yml', 'action.yaml']) {
     const metadataPath = `${base}${name}`
     const content = await github.readFile(
@@ -343,7 +347,7 @@ export async function readActionMetadata(
 }
 
 function parseRemoteUsesFromDependency(dependency: LockDependency): RemoteRef {
-  const match = /^github:([^/]+)\/([^/]+)(?:\/(.+))?$/u.exec(dependency.package)
+  const match = PACKAGE_KEY_RE.exec(dependency.package)
   if (!match) {
     throw new Error(`Unsupported package key: ${dependency.package}`)
   }

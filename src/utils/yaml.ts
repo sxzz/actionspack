@@ -1,5 +1,8 @@
 import { parse, stringify } from 'yaml'
 
+const TOP_LEVEL_KEY_RE = /^[\w-]+:/u
+const STEPS_KEY_RE = /^steps:\s*$/u
+
 export type YamlMap = Record<string, unknown>
 
 export const GENERATED_FILE_NOTICE =
@@ -48,7 +51,7 @@ function formatWorkflowYaml(source: string): string {
   for (const line of lines) {
     const indent = line.length - line.trimStart().length
     const trimmed = line.trim()
-    const isTopLevelKey = indent === 0 && /^[\w-]+:/u.test(line)
+    const isTopLevelKey = indent === 0 && TOP_LEVEL_KEY_RE.test(line)
 
     if (stepsIndent !== undefined && trimmed && indent <= stepsIndent) {
       pushBlankLine(output)
@@ -71,7 +74,7 @@ function formatWorkflowYaml(source: string): string {
 
     output.push(line)
 
-    if (/^steps:\s*$/u.test(trimmed)) {
+    if (STEPS_KEY_RE.test(trimmed)) {
       stepsIndent = indent
       stepItemIndent = undefined
       continue

@@ -15,6 +15,8 @@ import type {
   WorkflowEntry,
 } from '../types.ts'
 
+const YAML_EXT_RE = /\.ya?ml$/u
+
 export const LOCKFILE_PATH = '.github/workflow.lock.yml'
 export const DEFAULT_SOURCE_DIR = '.github/workflows/src'
 export const DEFAULT_OUTPUT_DIR = '.github/workflows'
@@ -91,7 +93,7 @@ async function discoverDefaultConfig(root: string): Promise<ActionspackConfig> {
         source: path.posix.join(DEFAULT_SOURCE_DIR, name),
         output: path.posix.join(
           DEFAULT_OUTPUT_DIR,
-          name.replace(/\.ya?ml$/u, '.yml'),
+          name.replace(YAML_EXT_RE, '.yml'),
         ),
       })),
   }

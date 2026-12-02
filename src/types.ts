@@ -45,10 +45,7 @@ export interface LockPackage {
   requested: string
   resolved: string
   type:
-    | 'composite'
-    | 'external-action'
-    | 'external-workflow'
-    | 'reusable-workflow'
+    'composite' | 'external-action' | 'external-workflow' | 'reusable-workflow'
   external?: boolean
   contentDigest: string
   dependencies: LockDependency[]

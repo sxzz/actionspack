@@ -2,7 +2,7 @@ import { Buffer } from 'node:buffer'
 import { mkdtemp, readFile, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { parse } from 'yaml'
 import {
   diffLockfiles,
@@ -504,9 +504,8 @@ jobs:
 
   it('caches GitHub file reads by sha and path in a temporary directory', async () => {
     const cacheDir = await mkdtemp(path.join(tmpdir(), 'actionspack-cache-'))
-    const originalFetch = globalThis.fetch
     let calls = 0
-    globalThis.fetch = (() => {
+    vi.stubGlobal('fetch', (() => {
       calls += 1
       return Promise.resolve(
         Response.json({
@@ -516,7 +515,7 @@ jobs:
           encoding: 'base64',
         }),
       )
-    }) as typeof fetch
+    }) as typeof fetch)
 
     try {
       const github = new HttpGitHubClient(undefined, cacheDir)
@@ -537,16 +536,15 @@ jobs:
         ),
       ).resolves.toContain('using: composite')
     } finally {
-      globalThis.fetch = originalFetch
+      vi.unstubAllGlobals()
     }
 
     expect(calls).toBe(1)
   })
 
   it('falls back from branch refs to tag refs when resolving GitHub refs', async () => {
-    const originalFetch = globalThis.fetch
     const urls: string[] = []
-    globalThis.fetch = ((url) => {
+    vi.stubGlobal('fetch', ((url) => {
       urls.push(String(url))
       if (String(url).endsWith('/git/ref/heads/v5')) {
         return Promise.resolve(new Response(undefined, { status: 404 }))
@@ -558,7 +556,7 @@ jobs:
           },
         }),
       )
-    }) as typeof fetch
+    }) as typeof fetch)
 
     try {
       const github = new HttpGitHubClient(undefined)
@@ -566,7 +564,7 @@ jobs:
         github.resolveRef('actions', 'checkout', 'v5'),
       ).resolves.toBe('93cb6efe18208431cddfb8368fd83d5badbf9bfd')
     } finally {
-      globalThis.fetch = originalFetch
+      vi.unstubAllGlobals()
     }
 
     expect(urls).toEqual([

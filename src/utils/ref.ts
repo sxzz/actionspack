@@ -1,13 +1,15 @@
 import type { RemoteRef } from '../types.ts'
 
 const REMOTE_USES_RE = /^[\w.-]+\/[\w.-]+(?:\/[^@\s]+)?@[^@\s]+$/
+const PINNED_SHA_SUFFIX_RE = /@[a-f0-9]{40}$/iu
+const GITHUB_PREFIX_RE = /^github:/u
 
 export function isRemoteUses(value: unknown): value is string {
   return typeof value === 'string' && REMOTE_USES_RE.test(value)
 }
 
 export function isPinnedRemoteUses(value: unknown): value is string {
-  return isRemoteUses(value) && /@[a-f0-9]{40}$/iu.test(value)
+  return isRemoteUses(value) && PINNED_SHA_SUFFIX_RE.test(value)
 }
 
 export function parseRemoteUses(
@@ -61,7 +63,7 @@ export function matchesExternalSelector(
   remote: RemoteRef,
   selector: string,
 ): boolean {
-  const value = selector.replace(/^github:/u, '')
+  const value = selector.replace(GITHUB_PREFIX_RE, '')
   const fullName = `${remote.owner}/${remote.repo}`
   const withPath = `${fullName}/${remote.path}`
   const packageSelector = `github:${value}`

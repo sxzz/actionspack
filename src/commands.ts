@@ -68,7 +68,7 @@ export async function why(
         path
           .map(
             (item, index) =>
-              `${'   '.repeat(index)}${index === 0 ? item : `└─ ${item}`}`,
+              `${' '.repeat(3).repeat(index)}${index === 0 ? item : `└─ ${item}`}`,
           )
           .join('\n'),
       )
@@ -128,7 +128,7 @@ function appendDependencyTree(
         lines,
         lockfile,
         item.dependencies,
-        `${prefix}${last ? '   ' : '│  '}`,
+        `${prefix}${last ? ' '.repeat(3) : '│  '}`,
       )
     }
   })

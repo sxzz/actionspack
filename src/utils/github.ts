@@ -4,6 +4,8 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import process from 'node:process'
 
+const COMMIT_SHA_RE = /^[a-f0-9]{40}$/iu
+
 export interface GitHubClient {
   resolveRef: (owner: string, repo: string, ref: string) => Promise<string>
   readFile: (
@@ -38,7 +40,7 @@ export class HttpGitHubClient implements GitHubClient {
   }
 
   async resolveRef(owner: string, repo: string, ref: string): Promise<string> {
-    if (/^[a-f0-9]{40}$/iu.test(ref)) {
+    if (COMMIT_SHA_RE.test(ref)) {
       return ref
     }
 

@@ -345,9 +345,9 @@ function collectReusableValues(
 
   const secrets = asRecord(callerJob.secrets) ?? {}
   const declaredSecrets = asRecord(call.secrets) ?? {}
-  for (const name of Object.keys(declaredSecrets)) {
+  for (const [name, rawDeclaration] of Object.entries(declaredSecrets)) {
     if (secrets[name] === undefined) {
-      const declaration = asRecord(declaredSecrets[name])
+      const declaration = asRecord(rawDeclaration)
       const required =
         declaration?.required === true || declaration?.required === 'true'
       if (required) {
