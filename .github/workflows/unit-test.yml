@@ -17,24 +17,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
           fetch-depth: '1'
 
       - name: Install pnpm
-        uses: pnpm/action-setup@0e279bb959325dab635dd2c09392533439d90093
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
 
       - name: Setup node
-        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: lts/*
           cache: pnpm
+          package-manager-cache: true
           registry-url: https://registry.npmjs.org
+          allow-alpha: false
 
       - name: Install dependencies
         shell: bash
-        run: pnpm install
+        env:
+          PACKAGE_MANAGER: pnpm
+          NO_FROZEN_LOCKFILE: ''
+        run: $PACKAGE_MANAGER install $NO_FROZEN_LOCKFILE
 
       - name: Type Check
         run: pnpm run typecheck
@@ -52,28 +57,34 @@ jobs:
           - 22
           - 24
           - 26
+          - 27
       fail-fast: false
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
           fetch-depth: '1'
 
       - name: Install pnpm
-        uses: pnpm/action-setup@0e279bb959325dab635dd2c09392533439d90093
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
 
       - name: Setup node
-        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: ${{ matrix.node-version }}
           cache: pnpm
+          package-manager-cache: true
           registry-url: https://registry.npmjs.org
+          allow-alpha: ${{ startsWith((matrix.node-version), '27') }}
 
       - name: Install dependencies
         shell: bash
-        run: pnpm install
+        env:
+          PACKAGE_MANAGER: pnpm
+          NO_FROZEN_LOCKFILE: ''
+        run: $PACKAGE_MANAGER install $NO_FROZEN_LOCKFILE
 
       - name: Build
         run: pnpm run build
